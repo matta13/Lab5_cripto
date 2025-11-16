@@ -1,0 +1,58 @@
+services:
+  ubuntu-1610:
+    build: ./c1
+    container_name: c1
+    hostname: c1
+    volumes:
+      - ./data/ubuntu-1610:/workspace
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+    networks:
+      - ubuntu-network
+
+  ubuntu-1810:
+    build: ./c2
+    container_name: c2
+    hostname: c2
+    volumes:
+      - ./data/ubuntu-1810:/workspace
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+    networks:
+      - ubuntu-network
+
+  ubuntu-2010:
+    build: ./c3
+    container_name: c3
+    hostname: c3
+    volumes:
+      - ./data/ubuntu-2010:/workspace
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+    networks:
+      - ubuntu-network
+
+  ubuntu-2210:
+    build: ./c4
+    container_name: c4
+    hostname: s1
+    volumes:
+      - ./data/ubuntu-2210:/workspace
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+    ports:
+      - "2222:22"    # Puerto adicional para el servidor SSH
+    networks:
+      - ubuntu-network
+
+networks:
+  ubuntu-network:
+    driver: bridge
